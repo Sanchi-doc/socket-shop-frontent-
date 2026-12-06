@@ -1,11 +1,21 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+const normalizeProduct = product => ({ ...product, image: product.thumbnail });
+
+const categorySlugs = {
+    "men's clothing": 'mens-shirts',
+    "women's clothing": 'womens-dresses',
+    'watches': 'mens-watches',
+    'electronics': 'mobile-accessories'
+};
+
 export const productsApi = createApi({
     reducerPath: "products",
     baseQuery: fetchBaseQuery({
         baseUrl: 'http://localhost:4001',
-        prepareHeaders: (headers, {getState}) => {
+        prepareHeaders: (headers, { getState }) => {
             const token = getState().auth.token
-            if(token) {
+            if (token) {
                 headers.set('authorization', `Bearer ${token}`)
             } else {
                 headers.delete('authorization')
@@ -25,58 +35,64 @@ export const productsApi = createApi({
         getMenProducts: builder.query({
             query: () => ({
                 method: 'GET',
-                url: `https://fakestoreapi.com/products`
+                url: `https://dummyjson.com/products/category/mens-shirts`
             }),
-            transformResponse: (response) => {
-                const mensProduct = response.filter(({category}) => category === "men's clothing")
-                return mensProduct
-            },
+            transformResponse: (response) => response.products.map(normalizeProduct),
             providesTags: ['products']
         }),
         getJeweleryProduct: builder.query({
             query: () => ({
                 method: "GET",
-                url: `https://fakestoreapi.com/products`
+                url: `https://dummyjson.com/products/category/mens-watches`
             }),
-            transformResponse: (response) => {
-                const jeweleryProduct = response.filter(({category}) => category === "jewelery")
-                return jeweleryProduct
-            }
+            transformResponse: (response) => response.products.map(normalizeProduct)
         }),
         getWemanProduct: builder.query({
             query: () => ({
                 method: "GET",
-                url: `https://fakestoreapi.com/products`
+                url: `https://dummyjson.com/products/category/womens-dresses`
             }),
-            transformResponse: (response) => {
-                const wemanProduct = response.filter(({category}) => category === "women's clothing")
-                return wemanProduct
-            }
+            transformResponse: (response) => response.products.map(normalizeProduct)
         }),
         getElectronicsProduct: builder.query({
             query: () => ({
                 method: "GET",
-                url: `https://fakestoreapi.com/products`
+                url: `https://dummyjson.com/products/category/mobile-accessories`
             }),
-            transformResponse: (response) => {
-                const electronicsProduct = response.filter(({category}) => category === "electronics")
-                return electronicsProduct
-            }
+            transformResponse: (response) => response.products.map(normalizeProduct)
         }),
         getSingleProduct: builder.query({
             query: (id) => ({
                 method: "GET",
-                url: `https://fakestoreapi.com/products/${id}`
+                url: `https://dummyjson.com/products/${id}`
             }),
+            transformResponse: normalizeProduct,
+            providesTags: ['products']
+        }),
+        getPopularProducts: builder.query({
+            query: (limit = 8) => ({
+                method: "GET",
+                url: `https://dummyjson.com/products?limit=${limit}&sortBy=rating&order=desc`
+            }),
+            transformResponse: (response) => response.products.map(normalizeProduct),
+            providesTags: ['products']
+        }),
+        searchProducts: builder.query({
+            query: (q) => ({
+                method: "GET",
+                url: `https://dummyjson.com/products/search?q=${encodeURIComponent(q)}&limit=40`
+            }),
+            transformResponse: (response) => response.products.map(normalizeProduct),
             providesTags: ['products']
         }),
         getProductsCategory: builder.query({
             query: (category) => ({
                 method: "GET",
-                url: `https://fakestoreapi.com/products/category/${category}`
+                url: `https://dummyjson.com/products/category/${categorySlugs[category] ?? category}`
             }),
+            transformResponse: (response) => ({ ...response, products: response.products.map(normalizeProduct) }),
             providesTags: ['products']
         })
     })
 })
-export const { useGetCategoriesQuery, useGetMenProductsQuery, useGetJeweleryProductQuery, useGetWemanProductQuery, useGetElectronicsProductQuery, useGetSingleProductQuery, useGetProductsCategoryQuery } = productsApi
+export const { useGetCategoriesQuery, useGetMenProductsQuery, useGetJeweleryProductQuery, useGetWemanProductQuery, useGetElectronicsProductQuery, useGetSingleProductQuery, useGetProductsCategoryQuery, useGetPopularProductsQuery, useSearchProductsQuery } = productsApi

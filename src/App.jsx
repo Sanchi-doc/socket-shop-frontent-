@@ -21,6 +21,7 @@ import { Electronics } from './pages/Electronics/Electronics'
 import { Categories } from './pages/Categories/Categories'
 import { Cabinet } from './pages/Cabinet/Cabinet'
 import { Basket } from './pages/Basket/Basket'
+import { Search } from './pages/Search/Search'
 function App() {
   const dispatch = useDispatch()
   const {isRefreshing} = useAuth()
@@ -52,6 +53,7 @@ function App() {
     <Route path='/category/:category' element = {<Categories/>}/>
     <Route path='/cabinet' element = {<Cabinet/>}/>
     <Route path='/basket' element = {<Basket/>}/>
+    <Route path='/search' element = {<Search/>}/>
     {/* <Route path='products/categories' element = {</>} */}
     </Route>  
     </Routes>

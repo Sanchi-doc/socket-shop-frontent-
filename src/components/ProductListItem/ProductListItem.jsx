@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import * as SC from '../ProductListItem/ProductListItem.styled'
-export const ProductListItem = ({id, category, img}) => {
+export const ProductListItem = ({category, img}) => {
    return <SC.LiCategoryStyled>
        <NavLink to = {`/category/${category}`}>
        <SC.ImageCategoryStyled src={img} alt={category} />

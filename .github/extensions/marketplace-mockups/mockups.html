@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA — Marketplace Mockups</title>
+  <style>
+    :root{--ink:#17171b;--muted:#757680;--line:#e7e7eb;--soft:#f6f7fb;--purple:#6263df;--lavender:#eef0ff}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}button,input{font:inherit}button,a{cursor:pointer}.app{max-width:1440px;margin:auto;min-height:100vh}.topbar{height:72px;padding:0 56px;display:flex;align-items:center;gap:34px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffefdf5;z-index:20}.logo{font-size:23px;font-weight:900;letter-spacing:-.06em;color:var(--ink);text-decoration:none}.nav{display:flex;gap:24px}.nav button{border:0;background:none;color:#65666f;font-size:14px;padding:10px 0}.nav button:hover,.nav button.active{color:var(--ink)}.search{margin-left:auto;width:min(300px,24vw);height:42px;border:1px solid var(--line);border-radius:9px;padding:0 14px;outline:none}.actions{display:flex;gap:8px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;display:grid;place-items:center}.icon-btn.active{background:var(--ink);color:#fff}.screen{display:none;padding:42px 56px 64px}.screen.active{display:block}.hero{height:390px;border-radius:18px;background:var(--lavender);display:grid;grid-template-columns:54% 46%;overflow:hidden}.hero-copy{padding:58px}.kicker{display:inline-flex;padding:7px 10px;border-radius:6px;background:#dfe2ff;color:#5457c9;font-size:12px;font-weight:800}.hero h1{font-size:64px;line-height:.98;letter-spacing:-.06em;margin:22px 0 26px}.primary{border:0;border-radius:9px;background:var(--purple);color:#fff;padding:15px 20px;font-weight:700}.secondary{border:1px solid var(--line);border-radius:9px;background:#fff;padding:14px 18px;font-weight:700}.hero-art{position:relative}.orb{position:absolute;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 8%,#bac0ff 34%,#6369df 72%);right:12%;top:50%;transform:translateY(-50%);box-shadow:0 34px 70px #adb3df}.section{margin-top:38px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}.section h2,.page-title{font-size:30px;letter-spacing:-.04em;margin:0}.link{border:0;background:none;color:var(--muted)}.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.category{height:126px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:16px;display:flex;align-items:end;font-weight:800}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.product-image{height:230px;background:linear-gradient(145deg,#f0f1f7,#dfe3f3);position:relative}.product-image.alt1{background:linear-gradient(145deg,#eeeaf7,#dcd5eb)}.product-image.alt2{background:linear-gradient(145deg,#edf5f2,#d0dfda)}.product-image.alt3{background:linear-gradient(145deg,#f7eee8,#e3d1c5)}.product-shape{position:absolute;width:130px;height:150px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);border-radius:18px 18px 32px 32px;background:#fff;box-shadow:0 18px 34px #c7c8d4}.heart{position:absolute;right:12px;top:12px;width:36px;height:36px;border:1px solid #fff;border-radius:50%;background:#ffffffd9;display:grid;place-items:center}.product-info{padding:16px}.product-name{font-weight:750;margin-bottom:6px}.product-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.price{color:var(--ink);font-size:17px;font-weight:850}.title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.crumbs{color:var(--muted);font-size:13px;margin-bottom:12px}.filters{display:flex;gap:8px;margin-bottom:24px}.filter{border:1px solid var(--line);border-radius:999px;background:#fff;padding:9px 13px}.detail-grid{display:grid;grid-template-columns:58% 42%;gap:44px}.detail-image{height:560px;border-radius:16px;background:linear-gradient(145deg,#eff1f7,#dde1ef);position:relative}.detail-image .product-shape{width:260px;height:330px}.detail-copy{padding:34px 0}.detail-copy h1{font-size:44px;line-height:1.05;letter-spacing:-.05em;margin:8px 0 16px}.rating{color:#777;margin-bottom:20px}.detail-price{font-size:30px;font-weight:900;margin:24px 0}.option-row{display:flex;gap:8px;margin:12px 0 22px}.option{border:1px solid var(--line);background:#fff;border-radius:8px;min-width:42px;height:42px}.option.selected{border:2px solid var(--ink)}.cart-layout,.auth-layout{display:grid;grid-template-columns:1fr 360px;gap:32px}.cart-item{display:grid;grid-template-columns:120px 1fr auto;gap:18px;border-bottom:1px solid var(--line);padding:16px 0}.cart-item .thumb{height:120px;border-radius:10px;background:#edf0f7}.cart-item h3{margin:6px 0}.summary{border:1px solid var(--line);border-radius:14px;padding:22px;height:max-content}.summary-row{display:flex;justify-content:space-between;margin:12px 0}.summary .primary{width:100%;margin-top:16px}.auth-layout{min-height:640px;padding:0}.auth-card{padding:42px 56px 42px 0}.auth-card h1{font-size:46px;letter-spacing:-.05em;margin:10px 0 28px}.auth-art{border-radius:16px;background:linear-gradient(145deg,#edf0ff,#cdd3f5);position:relative}.auth-art:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aeb5f1 60%,#757edc);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 28px 60px #abb1d7}.form{max-width:440px}.field{display:grid;gap:8px;margin-bottom:16px}.field label{font-size:13px;font-weight:700}.field input{height:48px;border:1px solid var(--line);border-radius:9px;padding:0 14px}.form .primary{width:100%;margin-top:8px}.account-grid{display:grid;grid-template-columns:220px 1fr;gap:32px}.account-menu{border:1px solid var(--line);border-radius:12px;padding:10px;height:max-content}.account-menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:13px;border-radius:8px}.account-menu button.active{background:var(--soft);font-weight:800}.account-card{border:1px solid var(--line);border-radius:14px;padding:24px}.empty{height:280px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:14px 18px;border-radius:9px;transform:translateY(100px);transition:.25s}.toast.show{transform:translateY(0)}
+    .footer{background:#17171b;color:#fff;padding:56px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:48px}.footer-brand{font-size:28px;font-weight:900;letter-spacing:-.06em}.footer-copy{max-width:280px;color:#aaaab2;font-size:14px;line-height:1.7;margin:14px 0 24px}.footer-social{display:flex;gap:8px}.footer-social span{width:38px;height:38px;border:1px solid #3a3a41;border-radius:50%;display:grid;place-items:center;font-size:12px}.footer-column h3{margin:0 0 18px;font-size:14px}.footer-column a{display:block;color:#aaaab2;text-decoration:none;font-size:14px;margin:11px 0}.footer-newsletter{height:44px;border:1px solid #3a3a41;border-radius:9px;display:flex;padding:4px;margin-top:16px}.footer-newsletter input{min-width:0;flex:1;border:0;background:transparent;color:#fff;padding:0 10px;outline:none}.footer-newsletter button{width:36px;border:0;border-radius:7px;background:#6263df;color:#fff}.footer-bottom{height:72px;border-top:1px solid #34343a;margin-top:44px;display:flex;align-items:end;justify-content:space-between;padding-bottom:4px;color:#85858e;font-size:12px}.footer-bottom-links{display:flex;gap:20px}
+    @media(max-width:900px){.topbar{padding:0 20px;gap:12px}.nav{display:none}.search{width:auto;flex:1}.screen{padding:24px 20px}.hero{grid-template-columns:1fr;height:auto}.hero-copy{padding:36px}.hero h1{font-size:44px}.hero-art{height:240px}.orb{width:190px;height:190px}.category-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.detail-grid,.cart-layout,.auth-layout,.account-grid{grid-template-columns:1fr}.detail-image{height:420px}.summary{position:static}.auth-art{display:none}.cart-layout{gap:16px}.footer{padding:40px 20px}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand-column{grid-column:1/-1}.footer-bottom{height:auto;align-items:flex-start;gap:16px;flex-direction:column;padding:20px 0 4px}}
+    .figma-tools{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;align-items:center;gap:8px;padding:8px;background:#17171bf2;border-radius:12px;box-shadow:0 10px 36px rgba(23,23,27,.22);color:#fff}.figma-tools button{height:36px;border:1px solid #42424a;border-radius:8px;background:#24242a;color:#fff;padding:0 10px}.figma-tools button.active{background:#6263df;border-color:#6263df}.figma-tools .viewport-size{min-width:82px;text-align:center;font-size:12px;color:#cfcfd6}.measure-mode .measure-target{outline:1px solid rgba(98,99,223,.72);outline-offset:-1px}.measure-label{position:absolute;z-index:50;display:none;height:22px;padding:3px 7px;border-radius:5px;background:#6263df;color:#fff;font-size:10px;font-weight:800;line-height:16px;white-space:nowrap;box-shadow:0 4px 12px rgba(98,99,223,.22);pointer-events:none}.measure-mode .measure-label{display:block}.ruler-x,.ruler-y{position:fixed;z-index:90;display:none;background:#232329;color:#8e8e99;font-size:9px;pointer-events:none}.measure-mode .ruler-x,.measure-mode .ruler-y{display:block}.ruler-x{top:0;left:0;right:0;height:20px;border-bottom:1px solid #3b3b43;background-size:40px 100%;background-image:linear-gradient(90deg,#55555f 1px,transparent 1px)}.ruler-x span{position:absolute;top:4px}.ruler-y{left:0;top:20px;bottom:0;width:20px;border-right:1px solid #3b3b43;background-size:100% 40px;background-image:linear-gradient(#55555f 1px,transparent 1px)}.ruler-y span{position:absolute;left:-1px;writing-mode:vertical-rl}.measure-mode{padding-top:20px}.measure-mode .topbar{top:20px}.measure-mode .auth-art,.measure-mode .hero-art,.measure-mode .detail-image,.measure-mode .product-image,.measure-mode .category,.measure-mode .summary,.measure-mode .account-card,.measure-mode .account-menu{outline:1px solid rgba(98,99,223,.7);outline-offset:-1px}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="logo" href="#home">NOVA</a>
+    <nav class="nav"><button data-screen="home" class="active">Home</button><button data-screen="catalog">Catalog</button><button data-screen="categories">Categories</button><button data-screen="account">Account</button></nav>
+    <input class="search" placeholder="Search products">
+    <div class="actions"><button class="icon-btn" data-screen="favorites" title="Favorites">♡</button><button class="icon-btn" data-screen="account" title="Profile">◯</button><button class="icon-btn" data-screen="cart" title="Cart">▢</button></div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero"><div class="hero-copy"><span class="kicker">NEW COLLECTION</span><h1>Everything you need,<br>in one place.</h1><button class="primary" data-screen="catalog">Shop collection</button></div><div class="hero-art"><div class="orb"></div></div></div>
+      <div class="section"><div class="section-head"><h2>Categories</h2><button class="link" data-screen="categories">View all →</button></div><div class="category-grid"><div class="category">Electronics</div><div class="category">Fashion</div><div class="category">Beauty</div><div class="category">Home</div><div class="category">Sports</div></div></div>
+      <div class="section"><div class="section-head"><h2>Popular products</h2><button class="link" data-screen="catalog">View all →</button></div><div class="product-grid" id="home-products"></div></div>
+    </section>
+
+    <section id="catalog" class="screen"><div class="crumbs">Home / Catalog</div><div class="title-row"><h1 class="page-title">All products</h1><button class="secondary">Sort: Popular</button></div><div class="filters"><button class="filter">All</button><button class="filter">Electronics</button><button class="filter">Fashion</button><button class="filter">Beauty</button><button class="filter">Home</button></div><div class="product-grid" id="catalog-products"></div></section>
+
+    <section id="categories" class="screen"><div class="crumbs">Home / Categories</div><h1 class="page-title">Shop categories</h1><div class="category-grid" style="margin-top:24px"><div class="category">Electronics</div><div class="category">Men's clothing</div><div class="category">Women's clothing</div><div class="category">Jewelry</div><div class="category">Home</div></div></section>
+
+    <section id="product" class="screen"><div class="crumbs">Catalog / Audio / <span id="crumb-name">Smart headphones</span></div><div class="detail-grid"><div class="detail-image"><div class="product-shape"></div></div><div class="detail-copy"><div class="kicker">NEW ARRIVAL</div><h1 id="detail-name">Smart headphones 320</h1><div class="rating">★★★★★ <span>4.9 · 128 reviews</span></div><p>Wireless headphones with active noise cancellation, soft ear cushions and up to 30 hours of battery life.</p><div class="detail-price">$159.00</div><div><b>Color</b></div><div class="option-row"><button class="option selected"></button><button class="option"></button><button class="option"></button></div><div><b>Package</b></div><div class="option-row"><button class="option selected">Standard</button><button class="option">Premium</button></div><button class="primary" id="add-cart" style="width:100%">Add to cart</button></div></div></section>
+
+    <section id="cart" class="screen"><div class="title-row"><h1 class="page-title">Shopping cart · <span id="cart-count">2</span></h1></div><div class="cart-layout"><div id="cart-items"><div class="cart-item"><div class="thumb"></div><div><h3>Smart headphones 320</h3><p>Color: Sand</p><div>− &nbsp; 1 &nbsp; +</div></div><b>$159.00</b></div><div class="cart-item"><div class="thumb"></div><div><h3>Essential smartwatch</h3><p>Size: 42 mm</p><div>− &nbsp; 1 &nbsp; +</div></div><b>$219.00</b></div></div><aside class="summary"><h3>Order summary</h3><div class="summary-row"><span>Subtotal</span><b>$378.00</b></div><div class="summary-row"><span>Shipping</span><b>Free</b></div><hr style="border:0;border-top:1px solid var(--line)"><div class="summary-row"><b>Total</b><b>$378.00</b></div><button class="primary">Proceed to checkout</button></aside></div></section>
+
+    <section id="favorites" class="screen"><div class="title-row"><h1 class="page-title">Favorites</h1><button class="secondary">Clear all</button></div><div class="product-grid" id="favorite-products"></div></section>
+
+    <section id="login" class="screen"><div class="auth-layout"><div class="auth-art"></div><div class="auth-card"><div class="kicker">YOUR ACCOUNT</div><h1>Welcome back</h1><form class="form"><div class="field"><label>Email address</label><input type="email" placeholder="name@example.com"></div><div class="field"><label>Password</label><input type="password" placeholder="Minimum 8 characters"></div><div style="display:flex;justify-content:space-between;margin:4px 0 18px;font-size:13px"><label><input type="checkbox"> Remember me</label><button type="button" class="link">Forgot password?</button></div><button type="button" class="primary">Sign in</button><button type="button" class="secondary" style="width:100%;margin-top:10px">Continue with Google</button></form><p style="color:var(--muted)">New to NOVA? <button class="link" data-screen="register">Create an account</button></p></div></div></section>
+
+    <section id="register" class="screen"><div class="auth-layout"><div class="auth-art"></div><div class="auth-card"><div class="kicker">JOIN NOVA</div><h1>Create account</h1><form class="form"><div class="field"><label>Full name</label><input placeholder="Alex Morgan"></div><div class="field"><label>Email address</label><input type="email" placeholder="name@example.com"></div><div class="field"><label>Password</label><input type="password" placeholder="Minimum 8 characters"></div><label style="display:block;margin:4px 0 14px;font-size:13px"><input type="checkbox"> I agree to the Terms and Privacy Policy</label><button type="button" class="primary">Create account</button><button type="button" class="secondary" style="width:100%;margin-top:10px">Continue with Google</button></form><p style="color:var(--muted)">Already have an account? <button class="link" data-screen="login">Sign in</button></p></div></div></section>
+
+    <section id="account" class="screen"><div class="title-row"><h1 class="page-title">My account</h1></div><div class="account-grid"><aside class="account-menu"><button class="active">Overview</button><button>My orders</button><button>Favorites</button><button>Addresses</button><button data-screen="login">Sign out</button></aside><div class="account-card"><h2>Hello, Alex</h2><p style="color:var(--muted)">Your orders, favorites and personal details in one place.</p><div class="section"><div class="section-head"><h3>Recent order</h3><span>#NOVA-2408</span></div><div class="summary"><div class="summary-row"><span>Smart headphones 320</span><b>In transit</b></div><div class="summary-row"><span>Total</span><b>$159.00</b></div></div></div></div></div></section>
+  </main>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand-column">
+        <div class="footer-brand">NOVA</div>
+        <p class="footer-copy">Thoughtfully selected products for everyday life. Simple design, fair prices, reliable delivery.</p>
+        <div class="footer-social"><span>IG</span><span>TK</span><span>PT</span><span>LI</span></div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="#catalog">New arrivals</a>
+        <a href="#catalog">Best sellers</a>
+        <a href="#categories">Categories</a>
+        <a href="#favorites">Favorites</a>
+      </div>
+      <div class="footer-column">
+        <h3>Help</h3>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Size guide</a>
+        <a href="#">Contact us</a>
+      </div>
+      <div class="footer-column">
+        <h3>Stay in the know</h3>
+        <p class="footer-copy" style="margin:0">Get product drops and special offers.</p>
+        <div class="footer-newsletter"><input type="email" placeholder="Email address"><button aria-label="Subscribe">→</button></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NOVA. All rights reserved.</span>
+      <div class="footer-bottom-links"><span>Privacy</span><span>Terms</span><span>Cookies</span></div>
+    </div>
+  </footer>
+</div>
+<div class="toast" id="toast">Added to cart</div>
+<div class="ruler-x" id="ruler-x"></div>
+<div class="ruler-y" id="ruler-y"></div>
+<div class="figma-tools" aria-label="Figma-like measurement tools">
+  <button type="button" id="measure-toggle" aria-pressed="false">Measure</button>
+  <button type="button" data-zoom="1" class="active">100%</button>
+  <button type="button" data-zoom=".75">75%</button>
+  <button type="button" data-zoom=".5">50%</button>
+  <span class="viewport-size" id="viewport-size"></span>
+</div>
+<script>
+  const names=['Smart headphones 320','Essential smartwatch','Minimal carry bag','Ceramic desk lamp','Everyday sneakers','Soft cotton jacket','Compact speaker','Studio sunglasses'];
+  function productCard(name,i){return `<article class="product" data-name="${name}"><div class="product-image alt${i%4}"><div class="product-shape"></div><button class="heart">♡</button></div><div class="product-info"><div class="product-name">${name}</div><div class="product-meta"><span>New · ${(4.5+i/10).toFixed(1)}</span><span class="price">$${(99+i*38).toFixed(2)}</span></div></div></article>`}
+  document.querySelector('#home-products').innerHTML=names.slice(0,4).map(productCard).join('');
+  document.querySelector('#catalog-products').innerHTML=names.map(productCard).join('');
+  document.querySelector('#favorite-products').innerHTML=names.slice(1,5).map(productCard).join('');
+  function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
+  document.addEventListener('click',e=>{const go=e.target.closest('[data-screen]');if(go){show(go.dataset.screen);setTimeout(updateMeasurements,50)}const card=e.target.closest('.product');if(card&&!e.target.closest('.heart')){document.querySelector('#detail-name').textContent=card.dataset.name;document.querySelector('#crumb-name').textContent=card.dataset.name;show('product');setTimeout(updateMeasurements,50)}})
+  document.querySelector('#add-cart').addEventListener('click',()=>{const t=document.querySelector('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)});
+  show(location.hash.slice(1)||'home');
+
+  const measureButton=document.querySelector('#measure-toggle');
+  const viewportSize=document.querySelector('#viewport-size');
+  const app=document.querySelector('.app');
+  let labels=[];
+
+  function updateViewportLabel(){
+    viewportSize.textContent=`${window.innerWidth} × ${window.innerHeight}`;
+  }
+
+  function clearLabels(){
+    labels.forEach(label=>label.remove());
+    labels=[];
+  }
+
+  function updateMeasurements(){
+    clearLabels();
+    if(!document.body.classList.contains('measure-mode')) return;
+    const selectors='.topbar,.logo,.nav,.search,.actions,.hero,.category-grid,.category,.product-grid,.product,.detail-grid,.detail-image,.detail-copy,.summary,.cart-layout,.cart-item,.auth-layout,.auth-card,.auth-art,.account-grid,.account-card,.account-menu,.footer,.footer-grid,.footer-brand-column,.footer-column,.footer-social,.footer-newsletter,.footer-bottom';
+    document.querySelectorAll('.screen.active').forEach(screen=>{
+      screen.querySelectorAll(selectors).forEach((element,index)=>{
+        if(element.offsetWidth<24||element.offsetHeight<24) return;
+        const rect=element.getBoundingClientRect();
+        const label=document.createElement('div');
+        label.className='measure-label';
+        label.textContent=`${Math.round(rect.width)} × ${Math.round(rect.height)} px`;
+        label.style.left=`${Math.max(20,rect.left+rect.width/2-label.textContent.length*3)}px`;
+        label.style.top=`${Math.max(24,rect.top+window.scrollY-26)}px`;
+        document.body.appendChild(label);
+        labels.push(label);
+        element.classList.add('measure-target');
+      });
+    });
+  }
+
+  function drawRulers(){
+    const rx=document.querySelector('#ruler-x');
+    const ry=document.querySelector('#ruler-y');
+    rx.innerHTML='';
+    ry.innerHTML='';
+    for(let x=0;x<window.innerWidth;x+=80){
+      const tick=document.createElement('span');
+      tick.style.left=`${x}px`;
+      tick.textContent=x;
+      rx.appendChild(tick);
+    }
+    for(let y=40;y<window.innerHeight;y+=80){
+      const tick=document.createElement('span');
+      tick.style.top=`${y}px`;
+      tick.textContent=y;
+      ry.appendChild(tick);
+    }
+  }
+
+  measureButton.addEventListener('click',()=>{
+    const enabled=!document.body.classList.contains('measure-mode');
+    document.body.classList.toggle('measure-mode',enabled);
+    measureButton.classList.toggle('active',enabled);
+    measureButton.setAttribute('aria-pressed',String(enabled));
+    if(!enabled) document.querySelectorAll('.measure-target').forEach(el=>el.classList.remove('measure-target'));
+    drawRulers();
+    updateMeasurements();
+  });
+
+  document.querySelectorAll('[data-zoom]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      document.querySelectorAll('[data-zoom]').forEach(item=>item.classList.remove('active'));
+      button.classList.add('active');
+      const zoom=Number(button.dataset.zoom);
+      app.style.width=zoom===1?'100%':`${100/zoom}%`;
+      app.style.transform=`scale(${zoom})`;
+      app.style.transformOrigin='top left';
+      app.style.marginBottom=zoom===1?'0':`${Math.round((1/zoom-1)*-100)}vh`;
+      updateViewportLabel();
+      setTimeout(updateMeasurements,50);
+    });
+  });
+
+  window.addEventListener('resize',()=>{updateViewportLabel();drawRulers();updateMeasurements()});
+  window.addEventListener('scroll',updateMeasurements,{passive:true});
+  updateViewportLabel();
+</script>
+</body>
+</html>

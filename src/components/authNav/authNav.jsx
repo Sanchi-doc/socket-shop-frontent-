@@ -1,6 +1,6 @@
 import data from "../../data/authNav.json"
 import { NavLink } from "react-router-dom"
-import styles from './authNav.module.css'
+import * as SC from './authNav.styled'
 import { AiOutlineLogin, AiOutlineUserAdd} from "react-icons/ai";
 
 const icons = {
@@ -8,12 +8,12 @@ const icons = {
     register: <AiOutlineUserAdd/>
 }
 export const AuthNav = () => {
-    return <ul className={styles.list}> {data.map(({id, href, text, icon})=>
+    return <SC.ListStyled> {data.map(({id, href, text, icon})=>
         <li key={id}>
-            <NavLink to={href}>
+            <SC.LinkStyled to={href}>
             {icons[icon]}
-            <p>{text}</p>
-        </NavLink></li>)}
+            <SC.TextStyled>{text}</SC.TextStyled>
+        </SC.LinkStyled></li>)}
         
-    </ul>
+    </SC.ListStyled>
 }

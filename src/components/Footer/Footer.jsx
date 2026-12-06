@@ -1,23 +1,50 @@
-import { FaGithub, FaLinkedin, FaFileAlt } from "react-icons/fa"
 import { NavLink } from 'react-router-dom'
+import { useGetCategoriesQuery } from '../../redux/products/productsOperation'
+import { useAuth } from '../../hooks/useAuth'
 import * as SC from './footer.styled'
 
 export const Footer = () => {
-    return<SC.FooterStyle>
-      <div >
-          {/* <img  width='100px' src={Img} alt="tmgb_image" /> */}
-      <div>
-        <a href='https://drive.google.com/file/d/1NLIgHejd5_-bQob5h9XHei3y66IA9aIW/view?usp=sharing' target='_blank'><FaFileAlt/>My CV</a>
-        <a href='https://github.com/Sanchi-doc' target='_blank'><FaGithub/>My Github</a>
-        <a href='https://www.linkedin.com/in/oleksandr-babichenko-471a103a7/' target='_blank'><FaLinkedin/>My Linkedin</a>
-      </div>
-      <div>
-        <SC.NavStyle to='/about'>about</SC.NavStyle>
-        <NavLink to='/privacy-policy'>privacy-policy</NavLink>
-      </div>
-      </div>
-      <p>
-        © {new Date().getFullYear()} Oleksandr Babichenko. All rights reserved.
-      </p>
-    </SC.FooterStyle>
+  const { data } = useGetCategoriesQuery()
+  const { isLoggedIn } = useAuth()
+  const categories = data?.data ?? []
+
+  return <SC.FooterStyle>
+    <SC.ColumnsStyled>
+      <SC.BrandStyled>
+        <NavLink to='/' aria-label='Socket Market — home'><span>socket</span><em>market</em></NavLink>
+        <p>Everything you need, in one place. Clothes, accessories and electronics — picked, priced and delivered without the hassle.</p>
+      </SC.BrandStyled>
+
+      <SC.ColumnStyled>
+        <h3>Shop</h3>
+        {categories.map(({ _id, category }) =>
+          <SC.NavStyle key={_id} to={`/category/${category}`}>{category}</SC.NavStyle>)}
+      </SC.ColumnStyled>
+
+      <SC.ColumnStyled>
+        <h3>Account</h3>
+        {isLoggedIn
+          ? <SC.NavStyle to='/cabinet'>My cabinet</SC.NavStyle>
+          : <>
+            <SC.NavStyle to='/login'>Sign in</SC.NavStyle>
+            <SC.NavStyle to='/register'>Create account</SC.NavStyle>
+          </>}
+        <SC.NavStyle to='/basket'>Cart</SC.NavStyle>
+      </SC.ColumnStyled>
+
+      <SC.ColumnStyled>
+        <h3>Company</h3>
+        <SC.NavStyle to='/about'>About us</SC.NavStyle>
+        <SC.NavStyle to='/privacy-policy'>Privacy policy</SC.NavStyle>
+      </SC.ColumnStyled>
+    </SC.ColumnsStyled>
+
+    <SC.BottomStyled>
+      <p>© {new Date().getFullYear()} Socket Market · Made by Oleksandr Babichenko</p>
+      <nav>
+        <SC.NavStyle to='/about'>About</SC.NavStyle>
+        <SC.NavStyle to='/privacy-policy'>Privacy</SC.NavStyle>
+      </nav>
+    </SC.BottomStyled>
+  </SC.FooterStyle>
 }

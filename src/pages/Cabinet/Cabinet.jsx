@@ -11,14 +11,14 @@ export const Cabinet = () => {
     const [name, setName] = useState(data?.data.name)
     const [email, setEmail] = useState(data?.data.email)
     const [password, setPassword] = useState('')
-    const [isShowPass, setShowPass] = useState('')
+    const [isShowPass, setShowPass] = useState(false)
     const [avatarUrl, setAvatarUrl] = useState(null)
     const [avatar, setAvatar] = useState(data?.data.avatarURL ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ppju8tTn4IzyKO7V0R-75-gTMb3q0DzFkdqErMhhhkT1dpuJdSDDu9g&s=10')
     
     useEffect(()=>{
         setName(data?.data.name)
         setEmail(data?.data.email)
-        setAvatar(data?.data.avatarURL)
+        if (data?.data.avatarURL) setAvatar(data.data.avatarURL)
     },[data])
     
     const handleShowPass = () => {
@@ -55,29 +55,28 @@ export const Cabinet = () => {
     }
 
     return <>
-    <SC.h2Styled>Cabinet</SC.h2Styled>
+    <SC.h2Styled>Hello{name ? <>, <em>{name}</em></> : ''}</SC.h2Styled>
+    <SC.SubtitleStyled>Manage your profile and account settings.</SC.SubtitleStyled>
     <SC.formStyled onSubmit={handleSubmit}>
     <SC.LabelImageWraper>
-        <label>
         <SC.spanStyled>Upload a photo</SC.spanStyled>
         <SC.divImageStyled>
-                <FaFileImage fill='brown'/>
-            </SC.divImageStyled>
-            <SC.inputFileStyled type='file' accept='image/*, .png, .jpeg, .webp ' name='avatar' onChange={handleInputChange} />
-        </label>
+            <FaFileImage/>
+        </SC.divImageStyled>
+        <SC.inputFileStyled type='file' accept='image/*, .png, .jpeg, .webp ' name='avatar' onChange={handleInputChange} />
     {!avatarUrl?<SC.imageStyle src={avatar} alt="cabinet"/>: <SC.imageStyle src={URL.createObjectURL(avatarUrl)} alt="cabinet"/>}
     </SC.LabelImageWraper>
     <SC.divStyled>
-        <SC.paragrafStyled>Name: {name}</SC.paragrafStyled>
+        <SC.paragrafStyled>Name</SC.paragrafStyled>
     <SC.inputStyled type="text" name="name" value={name} placeholder="change your name" onChange={handleInputChange} />
-        <SC.paragrafStyled>Email: {email}</SC.paragrafStyled>
-    <SC.inputStyled type="text" name='email' value={email} placeholder="change your email" onChange={handleInputChange} />
+        <SC.paragrafStyled>Email</SC.paragrafStyled>
+    <SC.inputStyled type="email" name='email' value={email} placeholder="change your email" onChange={handleInputChange} />
      <SC.passStyled>
         <SC.paragrafStyled>Password</SC.paragrafStyled>
-      <SC.inputStyled type={isShowPass?'password': 'text'} name="password"  value={password} placeholder="change your password" onChange={handleInputChange}/>
-      <SC.hideButtonStyled type='button' onClick={handleShowPass}>{isShowPass?<TbEye/>:<TbEyeClosed/>}</SC.hideButtonStyled>
+      <SC.inputStyled type={isShowPass ? 'text' : 'password'} name="password"  value={password} placeholder="change your password" onChange={handleInputChange}/>
+      <SC.hideButtonStyled type='button' onClick={handleShowPass} aria-label={isShowPass ? 'Hide password' : 'Show password'}>{isShowPass ? <TbEye/> : <TbEyeClosed/>}</SC.hideButtonStyled>
      </SC.passStyled>
-     <SC.buttonStyled type='submit'>Save</SC.buttonStyled>
+     <SC.buttonStyled type='submit'>Save changes</SC.buttonStyled>
     </SC.divStyled>
     </SC.formStyled></>
 }

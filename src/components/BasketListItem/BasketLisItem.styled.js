@@ -1,53 +1,97 @@
 import styled from "styled-components";
 
-export const H1Styled = styled.h2`
-  font-size: ${p => p.theme.fontSizes.m}px;
-  color: black;
-`
-export const ImgStyled = styled.img`
-    width: ${p => p.theme.fontWeights.min}px;
-`
+/* cart row: li > (img, div > (h2, stepper, p price, remove button)) */
 export const LiStyled = styled.li`
-   display: flex;
-   align-items: center;
-   margin: 20px;
-   border-radius: 16px;
-   background-color: ${p => {
-    if(p.category === "men's clothing") {
-      return "gray"
-    }
-    else if(p.category === "women's clothing"){
-      return 'DarkSlateGrey'
-    }
-    else if (p.category === "electronics") {
-      return 'Teal'
-    }
-    else if (p.category === "jewelery") {
-      return 'LightGray'
-    }
-   }};
-`
-export const DivStyled = styled.div`
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
   align-items: center;
+  padding: 16px 0;
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 700;
+  }
 `
 
-export const buttonStyled = styled.button`
-  border: none;
-  background-color: transparent;
+export const ImgStyled = styled.img`
+  width: 120px;
+  height: 120px;
+  padding: 12px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: #e4e5e9;
 `
 
-export const removeButtonStyled = styled.button`
-   border-radius: 16px;
-   font-size: 15px;
-   margin: 10px auto;
+export const H1Styled = styled.h2`
+  margin: 6px 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
 `
 
 export const divColumnStyled = styled.div`
   display: flex;
-  justify-content: center;
-  align-content: center;
   flex-direction: column;
-  width: 500px;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+`
+
+/* quantity stepper */
+export const DivStyled = styled.div`
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+
+  p {
+    min-width: 40px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+  }
+`
+
+export const buttonStyled = styled.button`
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+
+  /* overrides the green/red fill set in JSX */
+  svg {
+    fill: var(--ink);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+`
+
+export const removeButtonStyled = styled.button`
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--ease);
+
+  &:hover {
+    color: var(--danger);
+  }
 `

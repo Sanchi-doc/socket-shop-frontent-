@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "socket-marketplace-mockups",
+      "displayName": "Marketplace Mockups",
+      "description": "Three portfolio-ready marketplace homepage concepts.",
+      "actions": [
+        {
+          "name": "select_concept",
+          "description": "Select a marketplace concept by ID.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "concept": {
+                "type": "string",
+                "enum": ["editorial", "minimal", "bold"]
+              }
+            },
+            "required": ["concept"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import * as SC from './BasketLisItem.styled'
 import { useState } from "react";
 import { removeFromBasket } from "../../redux/basket/basketReduser";
 
-export const BasketListItem = ({id, title, image, price, count, category, getTotalPrice}) => {
+export const BasketListItem = ({id, title, image, price, count, getTotalPrice}) => {
 
   const [basket, setBasket] = useState({id, title, image, price, count})
   const dispatch = useDispatch()
@@ -44,17 +44,17 @@ export const BasketListItem = ({id, title, image, price, count, category, getTot
       return <></>
     }
 
-  return <SC.LiStyled category={category}>
+  return <SC.LiStyled>
        <SC.ImgStyled src={basket?.image} alt={basket?.title}/>
        <SC.divColumnStyled>
         <SC.H1Styled>{basket?.title}</SC.H1Styled>
       <SC.DivStyled>
-        <SC.buttonStyled type="button" onClick={IncrementCount} name="increment"><FaArrowUp fill={'green'}/></SC.buttonStyled>
-        <p>count: {basket?.count}</p>
-        <SC.buttonStyled type="button" onClick={IncrementCount} name="dicriment" disabled={basket?.count===1}><FaArrowDown fill={'red'}/></SC.buttonStyled>
+        <SC.buttonStyled type="button" onClick={IncrementCount} name="dicriment" aria-label="Decrease quantity" disabled={basket?.count===1}><FaArrowDown/></SC.buttonStyled>
+        <p>{basket?.count}</p>
+        <SC.buttonStyled type="button" onClick={IncrementCount} name="increment" aria-label="Increase quantity"><FaArrowUp/></SC.buttonStyled>
       </SC.DivStyled>
-      <p>Price: ${(+basket?.price * +basket?.count).toFixed(2)}</p>
-      <SC.removeButtonStyled type="button" onClick={handleRemove}>remove item</SC.removeButtonStyled>
+      <p>${(+basket?.price * +basket?.count).toFixed(2)}</p>
+      <SC.removeButtonStyled type="button" onClick={handleRemove}>Remove</SC.removeButtonStyled>
       </SC.divColumnStyled>
     </SC.LiStyled>
 }
