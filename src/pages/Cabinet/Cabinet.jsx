@@ -13,7 +13,7 @@ export const Cabinet = () => {
     const [password, setPassword] = useState('')
     const [isShowPass, setShowPass] = useState(false)
     const [avatarUrl, setAvatarUrl] = useState(null)
-    const [avatar, setAvatar] = useState(data?.data.avatarURL ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ppju8tTn4IzyKO7V0R-75-gTMb3q0DzFkdqErMhhhkT1dpuJdSDDu9g&s=10')
+    const [avatar, setAvatar] = useState(data?.data.avatarURL ?? 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Unknown_person.jpg?utm_source=uk.wikipedia.org&utm_campaign=index&utm_content=original')
     
     useEffect(()=>{
         setName(data?.data.name)
@@ -50,7 +50,7 @@ export const Cabinet = () => {
         const formData = new FormData()
         formData.append('name', name)
         formData.append('email', email)
-        formData.append("avatar", avatarUrl? avatarUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ppju8tTn4IzyKO7V0R-75-gTMb3q0DzFkdqErMhhhkT1dpuJdSDDu9g&s=10")
+        formData.append("avatar", avatarUrl? avatarUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/Unknown_person.jpg?utm_source=uk.wikipedia.org&utm_campaign=index&utm_content=original")
         updateUser(formData)
     }
 

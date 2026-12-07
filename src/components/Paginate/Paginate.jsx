@@ -1,5 +1,4 @@
 import ReactPaginate from 'react-paginate';
-// import './paginate.css'
 
 const  PaginatedItems = ({ totalPages, currentPage, setPageNumber, name }) => {
 
