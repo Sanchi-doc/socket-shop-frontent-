@@ -5,7 +5,7 @@ export const About = () => {
       <SC.KickerStyled>About us</SC.KickerStyled>
       <SC.TitleStyled>Shopping, made <em>simple.</em></SC.TitleStyled>
       <SC.LeadStyled>
-         Socket Market is an online marketplace where clothes, accessories and electronics live side by side —
+         Nuvio is an online marketplace where clothes, accessories and electronics live side by side —
          so you can find what you need without jumping between ten different stores.
       </SC.LeadStyled>
 
@@ -17,7 +17,7 @@ export const About = () => {
 
       <h2>Our story</h2>
       <p>
-         Socket Market started as a simple idea: a shop should feel calm. No flashing banners, no endless pop-ups —
+         Nuvio started as a simple idea: a shop should feel calm. No flashing banners, no endless pop-ups —
          just good products, clear prices and a cart that remembers what you picked.
       </p>
       <p>
@@ -35,7 +35,7 @@ export const About = () => {
 
       <h2>About this project</h2>
       <p>
-         Socket Market is a portfolio project built with React, Redux Toolkit, RTK Query and styled-components,
+         Nuvio is a portfolio project built with React, Redux Toolkit, RTK Query and styled-components,
          with a Node.js backend for accounts. Product data comes from the public DummyJSON API,
          and no real payments are processed.
       </p>

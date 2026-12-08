@@ -29,8 +29,8 @@ export const Header = () => {
 
     return <SC.HeaderStyle>
         <SC.TopRowStyled>
-            <SC.LogoStyled to='/' aria-label='Socket Market — home'>
-                <span>socket</span><em>market</em>
+            <SC.LogoStyled to='/' aria-label='Nuvio — home'>
+                <span>Nuvio</span>
             </SC.LogoStyled>
 
             <SC.SearchFormStyled role="search" onSubmit={handleSearch}>

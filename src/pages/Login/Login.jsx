@@ -40,7 +40,7 @@ export const Login = () => {
 
     return <SC.formStyled onSubmit={handleSubmit}>
         <SC.TitleStyled>Welcome <em>back</em></SC.TitleStyled>
-        <SC.SubtitleStyled>Sign in to your Socket Market account.</SC.SubtitleStyled>
+        <SC.SubtitleStyled>Sign in to your Nuvio account.</SC.SubtitleStyled>
 
         <SC.LabelStyled>
             Email
@@ -60,7 +60,7 @@ export const Login = () => {
         <button type='submit'>Sign in</button>
 
         <SC.SwitchStyled>
-            New to Socket Market? <SC.SwitchLinkStyled to="/register">Create account</SC.SwitchLinkStyled>
+            New to Nuvio? <SC.SwitchLinkStyled to="/register">Create account</SC.SwitchLinkStyled>
         </SC.SwitchStyled>
     </SC.formStyled>
 }

@@ -61,12 +61,6 @@ export const BrandStyled = styled.div`
     letter-spacing: -0.04em;
   }
 
-  & > a em {
-    color: var(--accent);
-    font-family: var(--serif);
-    font-size: 19px;
-  }
-
   p {
     max-width: 320px;
     margin: 0 0 20px;

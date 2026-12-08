@@ -9,7 +9,7 @@ export const PrivacyPolicy = () => {
         <SC.TitleStyled>Privacy <em>policy</em></SC.TitleStyled>
         <SC.MetaStyled>Last updated: {UPDATED}</SC.MetaStyled>
         <SC.LeadStyled>
-            Your privacy matters to us. This policy explains what information Socket Market collects,
+            Your privacy matters to us. This policy explains what information Nuvio collects,
             why we collect it and what choices you have.
         </SC.LeadStyled>
 
@@ -58,7 +58,7 @@ export const PrivacyPolicy = () => {
         </p>
 
         <h2>7. Children</h2>
-        <p>Socket Market is not intended for children under 13, and we do not knowingly collect their data.</p>
+        <p>Nuvio is not intended for children under 13, and we do not knowingly collect their data.</p>
 
         <h2>8. Changes to this policy</h2>
         <p>

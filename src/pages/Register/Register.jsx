@@ -39,7 +39,7 @@ export const Register = () => {
 
     return <SC.formStyled onSubmit={handleSubmit}>
         <TitleStyled>Create <em>account</em></TitleStyled>
-        <SubtitleStyled>Join Socket Market and start shopping.</SubtitleStyled>
+        <SubtitleStyled>Join Nuvio and start shopping.</SubtitleStyled>
 
         <LabelStyled>
             Name

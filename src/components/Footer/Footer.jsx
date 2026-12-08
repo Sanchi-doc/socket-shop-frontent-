@@ -11,7 +11,7 @@ export const Footer = () => {
   return <SC.FooterStyle>
     <SC.ColumnsStyled>
       <SC.BrandStyled>
-        <NavLink to='/' aria-label='Socket Market — home'><span>socket</span><em>market</em></NavLink>
+        <NavLink to='/' aria-label='Nuvio — home'><span>Nuvio</span></NavLink>
         <p>Everything you need, in one place. Clothes, accessories and electronics — picked, priced and delivered without the hassle.</p>
       </SC.BrandStyled>
 
@@ -40,7 +40,7 @@ export const Footer = () => {
     </SC.ColumnsStyled>
 
     <SC.BottomStyled>
-      <p>© {new Date().getFullYear()} Socket Market · Made by Oleksandr Babichenko</p>
+      <p>© {new Date().getFullYear()} Nuvio · Made by Oleksandr Babichenko</p>
       <nav>
         <SC.NavStyle to='/about'>About</SC.NavStyle>
         <SC.NavStyle to='/privacy-policy'>Privacy</SC.NavStyle>

@@ -45,11 +45,6 @@ export const LogoStyled = styled(NavLink)`
     letter-spacing: -0.04em;
   }
 
-  em {
-    color: var(--accent);
-    font-family: var(--serif);
-    font-size: 22px;
-  }
 `
 
 export const SearchFormStyled = styled.form`
