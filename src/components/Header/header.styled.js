@@ -47,8 +47,20 @@ export const LogoStyled = styled(NavLink)`
 
 `
 
-export const SearchFormStyled = styled.form`
+export const SearchWrapStyled = styled.div`
+  position: relative;
+  z-index: 1;
   flex: 1 1 420px;
+  min-width: 0;
+
+  @media (max-width: 900px) {
+    order: 3;
+    flex-basis: 100%;
+  }
+`
+
+export const SearchFormStyled = styled.form`
+  width: 100%;
   display: flex;
   align-items: center;
   height: 52px;
@@ -90,9 +102,69 @@ export const SearchFormStyled = styled.form`
   }
 
   @media (max-width: 900px) {
-    order: 3;
-    flex-basis: 100%;
     height: 46px;
+  }
+`
+
+export const SearchDropdownStyled = styled.div`
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(21, 22, 26, 0.14);
+
+  p {
+    padding: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  ul {
+    display: grid;
+    gap: 4px;
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  li a:hover,
+  li a:focus-visible {
+    background: var(--soft);
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: var(--soft);
+  }
+
+  li a span {
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  li a strong {
+    font-size: 14px;
+    white-space: nowrap;
   }
 `
 

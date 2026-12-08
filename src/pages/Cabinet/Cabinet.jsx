@@ -4,6 +4,7 @@ import { TbEyeClosed } from "react-icons/tb";
 import { FaFileImage } from "react-icons/fa";
 import { useGetUserQuery } from '../../redux/user/userOperation';
 import { useUpdateUserMutation } from '../../redux/user/userOperation';
+import {toast} from 'react-toastify'
 import * as SC from './Cabinel.styled'
 export const Cabinet = () => {
     const {data} = useGetUserQuery()
@@ -46,12 +47,21 @@ export const Cabinet = () => {
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        // updateUser({name, email})
         const formData = new FormData()
         formData.append('name', name)
         formData.append('email', email)
         formData.append("avatar", avatarUrl? avatarUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/Unknown_person.jpg?utm_source=uk.wikipedia.org&utm_campaign=index&utm_content=original")
         updateUser(formData)
+        toast.success('Profile updated successfully!', {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "dark",
+        });
     }
 
     return <>
